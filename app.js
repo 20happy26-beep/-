@@ -1,4 +1,4 @@
-/* 성현임티 v1.0.0 — localStorage-first emoticon shop & game hub */
+/* 성현임티 v1.0.1 — localStorage-first emoticon shop & game hub (16종 세트 단위 판매) */
 (function () {
   'use strict';
 
@@ -10,63 +10,64 @@
   var AD_COOLDOWN_SEC = 5;
   var CHECKIN_REWARDS = [20, 25, 30, 40, 50, 70, 100];
 
+  // 이모티콘 = 16종 한 세트 · 세트 단위로만 판매 (시리즈 = 비슷한 이모티콘 여러 개를 모은 것)
   var SERIES = [
-    { key: 'animal', seriesName: '동물 시리즈', emoticonName: '야옹이의 신나는 일상', emoji: '🐱', color: '#ff8a4c', desc: '하루 종일 귀여운 야옹이 16종' },
-    { key: 'sports', seriesName: '스포츠 시리즈', emoticonName: '야구광 필수 임티', emoji: '⚾', color: '#3f6fe0', desc: '야구 보는 날 필수 16종' },
-    { key: 'reaction', seriesName: '리액션 시리즈', emoticonName: '채팅방 만능 리액션', emoji: '💬', color: '#ffb703', desc: '채팅방에서 바로 쓰는 16종' }
+    { key: 'animal', seriesName: '동물 시리즈', emoticonName: '야옹이의 신나는 일상', emoji: '🐱', color: '#ff8a4c', desc: '하루 종일 귀여운 야옹이 16종', price: 300 },
+    { key: 'sports', seriesName: '스포츠 시리즈', emoticonName: '야구광 필수 임티', emoji: '⚾', color: '#3f6fe0', desc: '야구 보는 날 필수 16종', price: 350 },
+    { key: 'reaction', seriesName: '리액션 시리즈', emoticonName: '채팅방 만능 리액션', emoji: '💬', color: '#ffb703', desc: '채팅방에서 바로 쓰는 16종', price: 300 }
   ];
   var SERIES_MAP = {};
   SERIES.forEach(function (s) { SERIES_MAP[s.key] = s; });
 
   var STICKERS = [
-    { id: 'a01', series: 'animal', slug: 'cat_01_greeting', caption: '안녕!', price: 50, file: 'stickers/cat_01_greeting.png' },
-    { id: 'a02', series: 'animal', slug: 'cat_02_excited', caption: '신난다!', price: 60, file: 'stickers/cat_02_excited.png' },
-    { id: 'a03', series: 'animal', slug: 'cat_03_hungry', caption: '배고파', price: 50, file: 'stickers/cat_03_hungry.png' },
-    { id: 'a04', series: 'animal', slug: 'cat_04_sleepy', caption: '졸려…', price: 50, file: 'stickers/cat_04_sleepy.png' },
-    { id: 'a05', series: 'animal', slug: 'cat_05_heart', caption: '하트 뿅', price: 60, file: 'stickers/cat_05_heart.png' },
-    { id: 'a06', series: 'animal', slug: 'cat_06_snack', caption: '간식 줘', price: 60, file: 'stickers/cat_06_snack.png' },
-    { id: 'a07', series: 'animal', slug: 'cat_07_best', caption: '최고야!', price: 60, file: 'stickers/cat_07_best.png' },
-    { id: 'a08', series: 'animal', slug: 'cat_08_bored', caption: '심심해', price: 50, file: 'stickers/cat_08_bored.png' },
-    { id: 'a09', series: 'animal', slug: 'cat_09_fighting', caption: '화이팅!', price: 60, file: 'stickers/cat_09_fighting.png' },
-    { id: 'a10', series: 'animal', slug: 'cat_10_pout', caption: '삐짐', price: 50, file: 'stickers/cat_10_pout.png' },
-    { id: 'a11', series: 'animal', slug: 'cat_11_surprise', caption: '깜짝!', price: 50, file: 'stickers/cat_11_surprise.png' },
-    { id: 'a12', series: 'animal', slug: 'cat_12_goodnight', caption: '잘자요', price: 50, file: 'stickers/cat_12_goodnight.png' },
-    { id: 'a13', series: 'animal', slug: 'cat_13_work', caption: '출근 싫어', price: 60, file: 'stickers/cat_13_work.png' },
-    { id: 'a14', series: 'animal', slug: 'cat_14_rest', caption: '휴식 중', price: 60, file: 'stickers/cat_14_rest.png' },
-    { id: 'a15', series: 'animal', slug: 'cat_15_spacing', caption: '멍때림', price: 50, file: 'stickers/cat_15_spacing.png' },
-    { id: 'a16', series: 'animal', slug: 'cat_16_love', caption: '완전 좋아', price: 60, file: 'stickers/cat_16_love.png' },
-    { id: 's01', series: 'sports', slug: 'base_01_homerun', caption: '홈런!!', price: 80, file: 'stickers/base_01_homerun.png' },
-    { id: 's02', series: 'sports', slug: 'base_02_comeback', caption: '역전승!', price: 80, file: 'stickers/base_02_comeback.png' },
-    { id: 's03', series: 'sports', slug: 'base_03_strikeout', caption: '삼진 아웃', price: 60, file: 'stickers/base_03_strikeout.png' },
-    { id: 's04', series: 'sports', slug: 'base_04_hit', caption: '안타다!', price: 60, file: 'stickers/base_04_hit.png' },
-    { id: 's05', series: 'sports', slug: 'base_05_basesloaded', caption: '만루찬스', price: 70, file: 'stickers/base_05_basesloaded.png' },
-    { id: 's06', series: 'sports', slug: 'base_06_letsgo', caption: '직관 가자!', price: 60, file: 'stickers/base_06_letsgo.png' },
-    { id: 's07', series: 'sports', slug: 'base_07_mental', caption: '멘붕…', price: 60, file: 'stickers/base_07_mental.png' },
-    { id: 's08', series: 'sports', slug: 'base_08_ninth', caption: '9회말 2아웃', price: 70, file: 'stickers/base_08_ninth.png' },
-    { id: 's09', series: 'sports', slug: 'base_09_walkoff', caption: '끝내기!', price: 80, file: 'stickers/base_09_walkoff.png' },
-    { id: 's10', series: 'sports', slug: 'base_10_doubleplay', caption: '병살 아악', price: 60, file: 'stickers/base_10_doubleplay.png' },
-    { id: 's11', series: 'sports', slug: 'base_11_pitching', caption: '투수 교체!', price: 60, file: 'stickers/base_11_pitching.png' },
-    { id: 's12', series: 'sports', slug: 'base_12_error', caption: '에러야?!', price: 60, file: 'stickers/base_12_error.png' },
-    { id: 's13', series: 'sports', slug: 'base_13_defense', caption: '수비 미쳤다', price: 70, file: 'stickers/base_13_defense.png' },
-    { id: 's14', series: 'sports', slug: 'base_14_extra', caption: '연장전 간다', price: 60, file: 'stickers/base_14_extra.png' },
-    { id: 's15', series: 'sports', slug: 'base_15_chimaek', caption: '치맥 대기', price: 70, file: 'stickers/base_15_chimaek.png' },
-    { id: 's16', series: 'sports', slug: 'base_16_fairy', caption: '승리 요정', price: 80, file: 'stickers/base_16_fairy.png' },
-    { id: 'r01', series: 'reaction', slug: 'chat_01_ok', caption: 'ㅇㅋ!', price: 50, file: 'stickers/chat_01_ok.png' },
-    { id: 'r02', series: 'reaction', slug: 'chat_02_lol', caption: 'ㅋㅋㅋ', price: 50, file: 'stickers/chat_02_lol.png' },
-    { id: 'r03', series: 'reaction', slug: 'chat_03_angry', caption: '킹받네', price: 60, file: 'stickers/chat_03_angry.png' },
-    { id: 'r04', series: 'reaction', slug: 'chat_04_wow', caption: '대박!', price: 60, file: 'stickers/chat_04_wow.png' },
-    { id: 'r05', series: 'reaction', slug: 'chat_05_cry', caption: '쥬륵', price: 50, file: 'stickers/chat_05_cry.png' },
-    { id: 'r06', series: 'reaction', slug: 'chat_06_shock', caption: '헐', price: 50, file: 'stickers/chat_06_shock.png' },
-    { id: 'r07', series: 'reaction', slug: 'chat_07_wait', caption: '잠깐만', price: 50, file: 'stickers/chat_07_wait.png' },
-    { id: 'r08', series: 'reaction', slug: 'chat_08_thanks', caption: '감사합니다', price: 60, file: 'stickers/chat_08_thanks.png' },
-    { id: 'r09', series: 'reaction', slug: 'chat_09_sorry', caption: '죄송해요', price: 60, file: 'stickers/chat_09_sorry.png' },
-    { id: 'r10', series: 'reaction', slug: 'chat_10_thinking', caption: '고민 중', price: 50, file: 'stickers/chat_10_thinking.png' },
-    { id: 'r11', series: 'reaction', slug: 'chat_11_agree', caption: '맞아맞아', price: 60, file: 'stickers/chat_11_agree.png' },
-    { id: 'r12', series: 'reaction', slug: 'chat_12_legend', caption: '레전드', price: 70, file: 'stickers/chat_12_legend.png' },
-    { id: 'r13', series: 'reaction', slug: 'chat_13_understood', caption: '이해 완', price: 50, file: 'stickers/chat_13_understood.png' },
-    { id: 'r14', series: 'reaction', slug: 'chat_14_hurry', caption: '빨리요', price: 60, file: 'stickers/chat_14_hurry.png' },
-    { id: 'r15', series: 'reaction', slug: 'chat_15_clap', caption: '박수 짝짝', price: 60, file: 'stickers/chat_15_clap.png' },
-    { id: 'r16', series: 'reaction', slug: 'chat_16_goodjob', caption: '수고했어요', price: 60, file: 'stickers/chat_16_goodjob.png' }
+    { id: 'a01', series: 'animal', slug: 'cat_01_greeting', caption: '안녕!', file: 'stickers/cat_01_greeting.png' },
+    { id: 'a02', series: 'animal', slug: 'cat_02_excited', caption: '신난다!', file: 'stickers/cat_02_excited.png' },
+    { id: 'a03', series: 'animal', slug: 'cat_03_hungry', caption: '배고파', file: 'stickers/cat_03_hungry.png' },
+    { id: 'a04', series: 'animal', slug: 'cat_04_sleepy', caption: '졸려…', file: 'stickers/cat_04_sleepy.png' },
+    { id: 'a05', series: 'animal', slug: 'cat_05_heart', caption: '하트 뿅', file: 'stickers/cat_05_heart.png' },
+    { id: 'a06', series: 'animal', slug: 'cat_06_snack', caption: '간식 줘', file: 'stickers/cat_06_snack.png' },
+    { id: 'a07', series: 'animal', slug: 'cat_07_best', caption: '최고야!', file: 'stickers/cat_07_best.png' },
+    { id: 'a08', series: 'animal', slug: 'cat_08_bored', caption: '심심해', file: 'stickers/cat_08_bored.png' },
+    { id: 'a09', series: 'animal', slug: 'cat_09_fighting', caption: '화이팅!', file: 'stickers/cat_09_fighting.png' },
+    { id: 'a10', series: 'animal', slug: 'cat_10_pout', caption: '삐짐', file: 'stickers/cat_10_pout.png' },
+    { id: 'a11', series: 'animal', slug: 'cat_11_surprise', caption: '깜짝!', file: 'stickers/cat_11_surprise.png' },
+    { id: 'a12', series: 'animal', slug: 'cat_12_goodnight', caption: '잘자요', file: 'stickers/cat_12_goodnight.png' },
+    { id: 'a13', series: 'animal', slug: 'cat_13_work', caption: '출근 싫어', file: 'stickers/cat_13_work.png' },
+    { id: 'a14', series: 'animal', slug: 'cat_14_rest', caption: '휴식 중', file: 'stickers/cat_14_rest.png' },
+    { id: 'a15', series: 'animal', slug: 'cat_15_spacing', caption: '멍때림', file: 'stickers/cat_15_spacing.png' },
+    { id: 'a16', series: 'animal', slug: 'cat_16_love', caption: '완전 좋아', file: 'stickers/cat_16_love.png' },
+    { id: 's01', series: 'sports', slug: 'base_01_homerun', caption: '홈런!!', file: 'stickers/base_01_homerun.png' },
+    { id: 's02', series: 'sports', slug: 'base_02_comeback', caption: '역전승!', file: 'stickers/base_02_comeback.png' },
+    { id: 's03', series: 'sports', slug: 'base_03_strikeout', caption: '삼진 아웃', file: 'stickers/base_03_strikeout.png' },
+    { id: 's04', series: 'sports', slug: 'base_04_hit', caption: '안타다!', file: 'stickers/base_04_hit.png' },
+    { id: 's05', series: 'sports', slug: 'base_05_basesloaded', caption: '만루찬스', file: 'stickers/base_05_basesloaded.png' },
+    { id: 's06', series: 'sports', slug: 'base_06_letsgo', caption: '직관 가자!', file: 'stickers/base_06_letsgo.png' },
+    { id: 's07', series: 'sports', slug: 'base_07_mental', caption: '멘붕…', file: 'stickers/base_07_mental.png' },
+    { id: 's08', series: 'sports', slug: 'base_08_ninth', caption: '9회말 2아웃', file: 'stickers/base_08_ninth.png' },
+    { id: 's09', series: 'sports', slug: 'base_09_walkoff', caption: '끝내기!', file: 'stickers/base_09_walkoff.png' },
+    { id: 's10', series: 'sports', slug: 'base_10_doubleplay', caption: '병살 아악', file: 'stickers/base_10_doubleplay.png' },
+    { id: 's11', series: 'sports', slug: 'base_11_pitching', caption: '투수 교체!', file: 'stickers/base_11_pitching.png' },
+    { id: 's12', series: 'sports', slug: 'base_12_error', caption: '에러야?!', file: 'stickers/base_12_error.png' },
+    { id: 's13', series: 'sports', slug: 'base_13_defense', caption: '수비 미쳤다', file: 'stickers/base_13_defense.png' },
+    { id: 's14', series: 'sports', slug: 'base_14_extra', caption: '연장전 간다', file: 'stickers/base_14_extra.png' },
+    { id: 's15', series: 'sports', slug: 'base_15_chimaek', caption: '치맥 대기', file: 'stickers/base_15_chimaek.png' },
+    { id: 's16', series: 'sports', slug: 'base_16_fairy', caption: '승리 요정', file: 'stickers/base_16_fairy.png' },
+    { id: 'r01', series: 'reaction', slug: 'chat_01_ok', caption: 'ㅇㅋ!', file: 'stickers/chat_01_ok.png' },
+    { id: 'r02', series: 'reaction', slug: 'chat_02_lol', caption: 'ㅋㅋㅋ', file: 'stickers/chat_02_lol.png' },
+    { id: 'r03', series: 'reaction', slug: 'chat_03_angry', caption: '킹받네', file: 'stickers/chat_03_angry.png' },
+    { id: 'r04', series: 'reaction', slug: 'chat_04_wow', caption: '대박!', file: 'stickers/chat_04_wow.png' },
+    { id: 'r05', series: 'reaction', slug: 'chat_05_cry', caption: '쥬륵', file: 'stickers/chat_05_cry.png' },
+    { id: 'r06', series: 'reaction', slug: 'chat_06_shock', caption: '헐', file: 'stickers/chat_06_shock.png' },
+    { id: 'r07', series: 'reaction', slug: 'chat_07_wait', caption: '잠깐만', file: 'stickers/chat_07_wait.png' },
+    { id: 'r08', series: 'reaction', slug: 'chat_08_thanks', caption: '감사합니다', file: 'stickers/chat_08_thanks.png' },
+    { id: 'r09', series: 'reaction', slug: 'chat_09_sorry', caption: '죄송해요', file: 'stickers/chat_09_sorry.png' },
+    { id: 'r10', series: 'reaction', slug: 'chat_10_thinking', caption: '고민 중', file: 'stickers/chat_10_thinking.png' },
+    { id: 'r11', series: 'reaction', slug: 'chat_11_agree', caption: '맞아맞아', file: 'stickers/chat_11_agree.png' },
+    { id: 'r12', series: 'reaction', slug: 'chat_12_legend', caption: '레전드', file: 'stickers/chat_12_legend.png' },
+    { id: 'r13', series: 'reaction', slug: 'chat_13_understood', caption: '이해 완', file: 'stickers/chat_13_understood.png' },
+    { id: 'r14', series: 'reaction', slug: 'chat_14_hurry', caption: '빨리요', file: 'stickers/chat_14_hurry.png' },
+    { id: 'r15', series: 'reaction', slug: 'chat_15_clap', caption: '박수 짝짝', file: 'stickers/chat_15_clap.png' },
+    { id: 'r16', series: 'reaction', slug: 'chat_16_goodjob', caption: '수고했어요', file: 'stickers/chat_16_goodjob.png' }
   ];
   var STICKER_MAP = {};
   STICKERS.forEach(function (s) { s.thumb = s.file.replace('stickers/', 'stickers/thumb/'); STICKER_MAP[s.id] = s; });
@@ -147,10 +148,16 @@
       var raw = localStorage.getItem(LS_KEY);
       if (!raw) return defaultState();
       var parsed = JSON.parse(raw);
+      // v1.0.1 마이그레이션: 예전 저장값(unlocked 또는 owned)의 보유 이모티콘 ID를 그대로 보존
+      if (!Array.isArray(parsed.unlocked) && Array.isArray(parsed.owned)) parsed.unlocked = parsed.owned;
+      if (Array.isArray(parsed.owned)) delete parsed.owned;
       var base = defaultState();
       Object.keys(base).forEach(function (k) { if (parsed[k] === undefined) parsed[k] = base[k]; });
       if (typeof parsed.coins !== 'number' || isNaN(parsed.coins)) parsed.coins = START_COINS;
       if (!Array.isArray(parsed.unlocked)) parsed.unlocked = [];
+      parsed.unlocked = parsed.unlocked.filter(function (id, i, arr) {
+        return !!STICKER_MAP[id] && arr.indexOf(id) === i;
+      });
       if (!Array.isArray(parsed.usedCodes)) parsed.usedCodes = [];
       if (!parsed.ads || typeof parsed.ads !== 'object') parsed.ads = {};
       if (!parsed.missions || typeof parsed.missions !== 'object') parsed.missions = {};
@@ -182,14 +189,16 @@
   function setStickers(seriesKey) {
     return STICKERS.filter(function (s) { return s.series === seriesKey; });
   }
-  function setSum(seriesKey) {
-    return setStickers(seriesKey).reduce(function (a, s) { return a + s.price; }, 0);
-  }
-  function setBundlePrice(seriesKey) {
-    return Math.round((setSum(seriesKey) * 0.8) / 10) * 10; // 20% 할인
-  }
+  function setPrice(seriesKey) { return SERIES_MAP[seriesKey].price; }
   function setOwnedCount(seriesKey) {
     return setStickers(seriesKey).filter(function (s) { return isOwned(s.id); }).length;
+  }
+  function isSetOwned(seriesKey) {
+    var list = setStickers(seriesKey);
+    return list.length > 0 && list.every(function (s) { return isOwned(s.id); });
+  }
+  function ownedSetCount() {
+    return SERIES.filter(function (ser) { return isSetOwned(ser.key); }).length;
   }
   function adsWatchedToday() {
     var t = dateKey();
@@ -266,25 +275,13 @@
     toast('🎁 보너스 코드 성공! +' + CODES[norm] + ' 코인');
   }
 
-  function unlockSticker(id, fromModal) {
-    var s = STICKER_MAP[id];
-    if (!s) return;
-    if (isOwned(id)) { toast('이미 보유 중인 이모티콘이에요!'); return; }
-    if (state.coins < s.price) {
-      toast('코인이 부족해요! 필요 ' + s.price + ' / 보유 ' + state.coins + ' 코인');
-      return;
-    }
-    state.coins -= s.price;
-    state.unlocked.push(id);
-    save(); renderAll(); renderModal();
-    toast('🎉 잠금 해제! 이제 PNG로 저장할 수 있어요');
-  }
-
   function unlockSet(seriesKey) {
+    var ser = SERIES_MAP[seriesKey];
+    if (!ser) return;
     var list = setStickers(seriesKey);
     var missing = list.filter(function (s) { return !isOwned(s.id); });
-    if (missing.length === 0) { toast('이미 전부 보유 중이에요!'); return; }
-    var price = setBundlePrice(seriesKey);
+    if (missing.length === 0) { toast('이미 보유 중인 세트예요!'); return; }
+    var price = ser.price;
     if (state.coins < price) {
       toast('코인이 부족해요! 필요 ' + price + ' / 보유 ' + state.coins + ' 코인');
       return;
@@ -292,14 +289,13 @@
     state.coins -= price;
     missing.forEach(function (s) { state.unlocked.push(s.id); });
     save(); renderAll(); renderModal();
-    var ser = SERIES_MAP[seriesKey];
-    toast('🎁 ' + ser.emoticonName + ' 전체 잠금 해제! -' + price + ' 코인');
+    toast('🎁 ' + ser.emoticonName + ' 세트 구매 완료! 16종 모두 저장할 수 있어요 (-' + price + ' 코인)');
   }
 
   function downloadSticker(id) {
     var s = STICKER_MAP[id];
     if (!s) return;
-    if (!isOwned(id)) { toast('잠금 해제 후 저장할 수 있어요!'); return; }
+    if (!isOwned(id)) { toast('세트를 구매하면 저장할 수 있어요!'); return; }
     var safeCap = s.caption.replace(/[!?…\s]+/g, '_').replace(/^_+|_+$/g, '');
     var fileName = '성현임티_' + SERIES_MAP[s.series].emoticonName.replace(/\s+/g, '') + '_' + safeCap + '.png';
     var a = document.createElement('a');
@@ -325,7 +321,7 @@
   // ------------------------------------------------------------------ render: header & tabs
   function renderHeader() {
     $('#coinBal').textContent = state.coins;
-    $('#ownedCount').textContent = ownedCount();
+    $('#ownedCount').textContent = ownedSetCount();
     $('#streakBadge').textContent = currentStreak();
   }
 
@@ -347,7 +343,7 @@
     else if (activeTab === 'shop') html = renderShop();
     else if (activeTab === 'games') html = renderGames();
     else if (activeTab === 'bag') html = renderBag();
-    html += '<div class="foot-note">성현임티 v1.0.0 · 모든 기록은 이 기기 브라우저에만 저장돼요</div>';
+    html += '<div class="foot-note">성현임티 v1.0.1 · 모든 기록은 이 기기 브라우저에만 저장돼요</div>';
     app.innerHTML = html;
     // 광고 모달 진행 중이 아니면 모달도 상태에 맞춰 갱신
     if (modal && (modal.type === 'sticker' || modal.type === 'confirm')) renderModal();
@@ -415,7 +411,7 @@
       '<div class="hero-emoji" aria-hidden="true">😎</div>' +
       '<div class="grow">' +
       '<h2 class="hero-title">안녕, ' + esc(nick) + '! 오늘도 코인 줍자 🪙</h2>' +
-      '<p class="hero-sub">출석 · 운세 · 5초 자체 홍보 카드로 코인을 모아 진짜 PNG 이모티콘 48종을 받아가요!</p>' +
+      '<p class="hero-sub">출석 · 운세 · 5초 자체 홍보 카드로 코인을 모아 진짜 PNG 이모티콘 3세트(48종)를 받아가요!</p>' +
       '</div>' +
       '</section>' +
 
@@ -439,7 +435,7 @@
       '<h3 class="sec-title">⚡ 바로 가기</h3>' +
       '<div class="shortcut-grid mt-10">' +
       '<button class="shortcut" type="button" data-action="go" data-tab="ads"><div class="s-ico">📺</div><div class="s-t">광고보기</div><div class="s-d">5초 보고 +30</div></button>' +
-      '<button class="shortcut" type="button" data-action="go" data-tab="shop"><div class="s-ico">🛍️</div><div class="s-t">임티상점</div><div class="s-d">이모티콘 48종</div></button>' +
+      '<button class="shortcut" type="button" data-action="go" data-tab="shop"><div class="s-ico">🛍️</div><div class="s-t">임티상점</div><div class="s-d">세트 3종 · 48종</div></button>' +
       '<button class="shortcut" type="button" data-action="go" data-tab="games"><div class="s-ico">🎮</div><div class="s-t">게임허브</div><div class="s-d">게임 6종 + 미션</div></button>' +
       '</div>' +
       '</section>';
@@ -478,7 +474,7 @@
 
   // ------------------------------------------------------------------ SHOP
   function renderShop() {
-    var chips = '<button class="chip' + (shopFilter === 'all' ? ' active' : '') + '" type="button" data-action="filter" data-filter="all">전체 48</button>';
+    var chips = '<button class="chip' + (shopFilter === 'all' ? ' active' : '') + '" type="button" data-action="filter" data-filter="all">전체 3세트</button>';
     SERIES.forEach(function (ser) {
       chips += '<button class="chip' + (shopFilter === ser.key ? ' active' : '') + '" type="button" data-action="filter" data-filter="' + ser.key + '">' + ser.emoji + ' ' + esc(ser.emoticonName) + '</button>';
     });
@@ -490,16 +486,14 @@
       var owned = setOwnedCount(ser.key);
       var total = list.length;
       var allOwned = owned === total;
-      var sum = setSum(ser.key);
-      var bundle = setBundlePrice(ser.key);
-      var pct = Math.round((owned / total) * 100);
+      var partial = owned > 0 && !allOwned;
+      var price = setPrice(ser.key);
       var tiles = list.map(function (s) {
         var own = isOwned(s.id);
-        return '<button class="sticker-tile ' + (own ? 'owned' : 'locked') + '" type="button" data-action="open-sticker" data-sticker="' + s.id + '">' +
-          (own ? '<span class="own-badge" aria-label="보유">✅</span>' : '<span class="lock-badge" aria-label="잠김">🔒</span>') +
+        return '<button class="sticker-tile ' + (own ? 'owned' : 'preview') + '" type="button" data-action="open-sticker" data-sticker="' + s.id + '">' +
+          (own ? '<span class="own-badge" aria-label="보유">✅</span>' : '') +
           '<img class="thumb" src="' + s.thumb + '" alt="' + esc(s.caption) + ' 이모티콘" loading="lazy" width="200" height="200">' +
           '<div class="cap">' + esc(s.caption) + '</div>' +
-          '<div class="price">' + (own ? '보유 중' : s.price + ' 코인') + '</div>' +
           '</button>';
       }).join('');
 
@@ -507,14 +501,12 @@
         '<div class="emoticon-head">' +
         '<span class="series-tag" style="background:' + ser.color + '">' + esc(ser.seriesName) + '</span>' +
         '<h3 class="emoticon-title">' + ser.emoji + ' ' + esc(ser.emoticonName) + '<span class="cnt"> (16종)</span></h3>' +
-        '<div class="progress-line">' +
-        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-        '<span class="progress-text">보유 ' + owned + ' / ' + total + '</span>' +
-        '</div>' +
-        '<div class="bundle-row">' +
-        '<button class="btn btn-yellow btn-sm grow" type="button" data-action="unlock-set" data-set="' + ser.key + '"' + (allOwned ? ' disabled' : '') + '>' +
-        (allOwned ? '전체 보유 완료 ✓' : '🎁 이모티콘 전체 할인 구매') + '</button>' +
-        (allOwned ? '' : '<span class="bundle-price"><s>' + sum + ' 코인</s> → <b>' + bundle + ' 코인</b> (20% 할인)</span>') +
+        '<p class="emoticon-desc">' + esc(ser.desc) + ' · 16종 한 세트</p>' +
+        (partial ? '<p class="legacy-note">이전 버전에서 보유한 ' + owned + '종이 있어요. 세트 구매 시 나머지 ' + (total - owned) + '종도 함께 저장돼요.</p>' : '') +
+        '<div class="set-cta">' +
+        (allOwned
+          ? '<button class="btn btn-mint btn-block set-buy-btn" type="button" disabled>✓ 보유 중</button>'
+          : '<button class="btn btn-yellow btn-block set-buy-btn" type="button" data-action="unlock-set" data-set="' + ser.key + '">' + price + ' 코인 · 세트 구매</button>') +
         '</div>' +
         '</div>' +
         '<div class="sticker-grid">' + tiles + '</div>' +
@@ -524,7 +516,7 @@
     return '' +
       '<section class="card" style="background:#f6fbff">' +
       '<h3 class="sec-title">🛍️ 시리즈별 모음</h3>' +
-      '<p class="sec-sub mt-8">동물 · 스포츠 · 리액션 3개 시리즈에 이모티콘 3세트, 총 48종! 1종씩 골라 사거나 <b>이모티콘 전체 할인 구매</b>로 20% 아껴서 한 번에 받아요.</p>' +
+      '<p class="sec-sub mt-8">동물 · 스포츠 · 리액션 3개 시리즈에 이모티콘 3세트, 총 48종! 이모티콘은 <b>16종 한 세트 단위</b>로만 판매해요. 세트를 구매하면 16종을 모두 저장하고 PNG로 받을 수 있어요.</p>' +
       '</section>' +
       '<div class="filter-bar">' + chips + '</div>' +
       blocks;
@@ -576,6 +568,18 @@
   // ------------------------------------------------------------------ BAG
   function renderBag() {
     var owned = STICKERS.filter(function (s) { return isOwned(s.id); });
+    var setsOk = ownedSetCount();
+    var setChips = SERIES.map(function (ser) {
+      var ok = isSetOwned(ser.key);
+      var cnt = setOwnedCount(ser.key);
+      return '<div class="set-chip ' + (ok ? 'owned' : 'locked') + '">' +
+        '<span class="set-chip-ico" aria-hidden="true">' + (ok ? '✅' : '🔒') + '</span>' +
+        '<div class="grow">' +
+        '<div class="set-chip-name">' + ser.emoji + ' ' + esc(ser.emoticonName) + '</div>' +
+        '<div class="set-chip-sub">' + esc(ser.seriesName) + ' · ' + (ok ? '16종 보유 중' : (cnt > 0 ? cnt + ' / 16종' : '미보유')) + '</div>' +
+        '</div></div>';
+    }).join('');
+
     var grid = '';
     if (owned.length) {
       grid = '<div class="sticker-grid" style="padding:12px 0 0">' + owned.map(function (s) {
@@ -589,7 +593,7 @@
     } else {
       grid = '<div class="empty-box">' +
         '<div class="e-ico">🫙</div>' +
-        '<p>아직 보관한 이모티콘이 없어요.<br>출석·운세·광고로 코인을 모아 임티상점에서 받아가세요!</p>' +
+        '<p>아직 보관한 이모티콘이 없어요.<br>출석·운세·광고로 코인을 모아 임티상점에서 세트를 받아가세요!</p>' +
         '<button class="btn btn-primary btn-sm mt-12" type="button" data-action="go" data-tab="shop">🛍️ 임티상점 가기</button>' +
         '</div>';
     }
@@ -607,13 +611,20 @@
       '<div class="stat-box"><div class="v">' + state.totalEarned + '</div><div class="l">총 모은 코인</div></div>' +
       '<div class="stat-box"><div class="v">' + state.totalAds + '</div><div class="l">본 광고 수</div></div>' +
       '<div class="stat-box"><div class="v">' + currentStreak() + '일</div><div class="l">출석 스트릭</div></div>' +
-      '<div class="stat-box"><div class="v">' + ownedCount() + '/48</div><div class="l">보유 이모티콘</div></div>' +
+      '<div class="stat-box"><div class="v">' + owned.length + '/48종</div><div class="l">보유 이모티콘</div></div>' +
       '</div>' +
       '</section>' +
 
-      '<section class="card">' +
-      '<div class="row-between"><h3 class="sec-title">🎒 내 보관함</h3><span class="pill pill-sky">' + ownedCount() + ' / 48</span></div>' +
-      '<p class="sec-sub">이모티콘을 누르면 크게 보고, <b>⬇ PNG 저장</b>으로 512×512 PNG 파일을 바로 받아요.</p>' +
+      '<section class="card" id="bagCard">' +
+      '<div class="row-between wrap">' +
+      '<h3 class="sec-title">🎒 내 보관함</h3>' +
+      '<div class="row wrap bag-counts">' +
+      '<span class="pill pill-mint">보유 세트 <b id="bagSetCount">' + setsOk + '</b> / 3</span>' +
+      '<span class="pill pill-sky"><b id="bagStickerCount">' + owned.length + '</b> / 48종</span>' +
+      '</div>' +
+      '</div>' +
+      '<p class="sec-sub">세트 현황과 보유 이모티콘을 한눈에! 이모티콘을 누르면 크게 보고, <b>⬇ PNG 저장</b>으로 512×512 PNG 파일을 바로 받아요.</p>' +
+      '<div class="set-chips">' + setChips + '</div>' +
       grid +
       '</section>' +
 
@@ -701,25 +712,30 @@
     if (!s) return '';
     var ser = SERIES_MAP[s.series];
     var own = isOwned(s.id);
-    var actions = own
-      ? '<div class="owned-banner">✅ 내 보관함에 있어요!</div>' +
+    var price = setPrice(s.series);
+    var actions;
+    if (own) {
+      actions = '<div class="owned-banner">✅ 내 보관함에 있어요! ' + esc(ser.emoticonName) + ' 세트</div>' +
         '<div class="sticker-actions">' +
-        '<button class="btn btn-yellow" type="button" data-action="download-sticker" data-sticker="' + s.id + '">⬇️ PNG 저장 (512×512)</button>' +
+        '<button class="btn btn-yellow" type="button" data-action="download-sticker" data-sticker="' + s.id + '">⬇ PNG 저장 (512×512)</button>' +
         '<button class="btn btn-ghost" type="button" data-action="close-modal">닫기</button>' +
-        '</div>'
-      : '<div class="sticker-actions">' +
-        '<button class="btn btn-primary" type="button" data-action="unlock-sticker" data-sticker="' + s.id + '">🪙 ' + s.price + ' 코인으로 잠금 해제</button>' +
+        '</div>';
+    } else {
+      actions = '<div class="set-buy-note">이 이모티콘 세트를 구매하면 16종 모두 저장할 수 있어요</div>' +
+        '<div class="sticker-actions">' +
+        '<button class="btn btn-yellow" type="button" data-action="unlock-set" data-set="' + s.series + '">🪙 ' + price + ' 코인 · 세트 구매</button>' +
         '<button class="btn btn-ghost" type="button" data-action="close-modal">닫기</button>' +
         '</div>' +
-        '<p class="sec-sub mt-8" style="text-align:center">보유 코인 ' + state.coins + ' 코인' + (state.coins < s.price ? ' · 코인이 부족해요! 광고·출석으로 모아보세요' : ' · 잠금 해제하면 바로 PNG로 저장할 수 있어요!') + '</p>';
+        '<p class="sec-sub mt-8" style="text-align:center">' + esc(ser.seriesName) + ' · ' + esc(ser.emoticonName) + ' (16종) · 보유 코인 ' + state.coins + (state.coins < price ? ' · 코인이 부족해요! 광고·출석으로 모아보세요' : '') + '</p>';
+    }
 
     return '<div class="modal" role="dialog" aria-modal="true">' +
       '<button class="modal-close" type="button" data-action="close-modal" aria-label="닫기">✕</button>' +
-      '<h3 class="modal-title">' + (own ? '보유 중인 이모티콘 🎉' : '이모티콘 미리보기 🔒') + '</h3>' +
+      '<h3 class="modal-title">' + (own ? '보유 중인 이모티콘 🎉' : '이모티콘 미리보기') + '</h3>' +
       '<div class="sticker-preview"><img src="' + s.file + '" alt="' + esc(s.caption) + ' 이모티콘 512x512" width="512" height="512"></div>' +
       '<div class="sticker-meta">' +
       '<div class="sticker-caption">' + esc(s.caption) + '</div>' +
-      '<div class="sticker-set-name">' + esc(ser.seriesName) + ' · ' + esc(ser.emoticonName) + ' (16종) · 1종</div>' +
+      '<div class="sticker-set-name">' + esc(ser.seriesName) + ' · ' + esc(ser.emoticonName) + ' (16종)</div>' +
       '</div>' +
       actions +
       '</div>';
@@ -806,8 +822,6 @@
       closeModal();
     } else if (action === 'open-sticker') {
       openModal({ type: 'sticker', id: el.dataset.sticker });
-    } else if (action === 'unlock-sticker') {
-      unlockSticker(el.dataset.sticker, true);
     } else if (action === 'unlock-set') {
       unlockSet(el.dataset.set);
     } else if (action === 'download-sticker') {

@@ -1,4 +1,4 @@
-/* 성현임티 v1.0.0 — bright playful sticker-shop UI, mobile-first, no heavy blur */
+/* 성현임티 v1.0.1 — bright playful sticker-shop UI (16종 세트 단위 판매), mobile-first, no heavy blur */
 :root {
   --bg: #fff4e8;
   --ink: #1f2233;
@@ -227,17 +227,18 @@ img { display: block; max-width: 100%; }
 }
 .emoticon-title { font-size: 18px; font-weight: 900; letter-spacing: -0.4px; margin-top: 6px; }
 .emoticon-title .cnt { font-size: 13px; color: var(--muted); font-weight: 800; margin-left: 3px; }
-.progress-line { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.progress-track {
-  flex: 1; height: 12px; border-radius: 999px; border: 2px solid var(--line);
-  background: #f1f2f8; overflow: hidden;
+.emoticon-desc { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.legacy-note {
+  font-size: 12px; font-weight: 800; color: #8a5a00; background: var(--yellow-soft);
+  border: 2px dashed var(--line); border-radius: 12px; padding: 6px 9px; margin-top: 8px;
 }
-.progress-fill { height: 100%; background: var(--mint); border-radius: 999px 0 0 999px; transition: width .2s ease; }
-.progress-text { font-size: 12px; font-weight: 900; white-space: nowrap; }
-.bundle-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-.bundle-price { font-size: 12.5px; font-weight: 800; color: var(--muted); }
-.bundle-price s { margin-right: 4px; }
-.bundle-price b { color: var(--coral); font-size: 14px; }
+.set-cta { margin-top: 10px; }
+.set-buy-btn { min-height: 46px; font-size: 15px; border-radius: 15px; }
+.emoticon-block .set-buy-btn:disabled { opacity: 1; filter: none; cursor: default; }
+.set-buy-note {
+  margin-top: 10px; text-align: center; font-size: 12.5px; font-weight: 800; color: #454a63;
+  background: #f6fbff; border: 2px dashed var(--line); border-radius: 14px; padding: 8px 10px;
+}
 
 .sticker-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px;
@@ -251,15 +252,8 @@ img { display: block; max-width: 100%; }
 .sticker-tile:active { transform: translateY(2px); box-shadow: 0 0 0 var(--line); }
 .sticker-tile .thumb { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; margin: 0 auto; }
 .sticker-tile .cap { font-size: 11px; font-weight: 900; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sticker-tile .price { font-size: 10.5px; font-weight: 800; color: #7a5a00; margin-top: 2px; }
-.sticker-tile.owned .price { color: #0d8a67; }
-.sticker-tile.locked .thumb { opacity: .96; }
-.sticker-tile.locked .cap { color: #4d5270; }
-.sticker-tile .lock-badge {
-  position: absolute; top: 5px; right: 5px; width: 22px; height: 22px;
-  border-radius: 50%; border: 2px solid var(--line); background: #fff;
-  display: grid; place-items: center; font-size: 11px;
-}
+.sticker-tile.preview .cap { color: #4d5270; }
+.sticker-tile.owned { background: #f3fff9; }
 .sticker-tile.owned .own-badge {
   position: absolute; top: 5px; left: 5px; font-size: 13px;
 }
@@ -305,6 +299,18 @@ img { display: block; max-width: 100%; }
 .empty-box { text-align: center; padding: 22px 10px; }
 .empty-box .e-ico { font-size: 40px; }
 .empty-box p { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.bag-counts { gap: 6px; }
+.set-chips { display: grid; gap: 6px; margin-top: 10px; }
+.set-chip {
+  display: flex; align-items: center; gap: 8px;
+  border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.set-chip.owned { background: var(--mint-soft); }
+.set-chip.locked { background: #f6f7fb; opacity: .82; }
+.set-chip-ico { font-size: 18px; line-height: 1; }
+.set-chip-name { font-size: 13.5px; font-weight: 900; letter-spacing: -0.2px; }
+.set-chip-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 1px; }
 
 /* ---------------- tabbar ---------------- */
 .tabbar {
@@ -372,8 +378,8 @@ img { display: block; max-width: 100%; }
 .sticker-meta { text-align: center; margin-top: 10px; }
 .sticker-caption { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
 .sticker-set-name { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
-.sticker-actions { display: flex; gap: 8px; margin-top: 12px; }
-.sticker-actions .btn { flex: 1; }
+.sticker-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.sticker-actions .btn { width: 100%; }
 .owned-banner {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--mint-soft); border: 2px solid var(--line); border-radius: 14px;
@@ -399,5 +405,6 @@ img { display: block; max-width: 100%; }
 @media (min-width: 760px) {
   .sticker-grid { grid-template-columns: repeat(8, 1fr); gap: 10px; padding: 14px; }
   .emoticon-head { padding: 16px 18px 14px; }
+  .set-chips { grid-template-columns: repeat(3, 1fr); }
   body { font-size: 15.5px; }
 }
